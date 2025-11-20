@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef6ff;
+            color: #003366;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px;
+            background: #007bff;
+            color: white;
+            border-radius: 0 0 20px 20px;
+        }
+
+        #profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 0 10px #c7d6ed;
+        }
+
+        textarea {
+            width: 100%;
+            height: 130px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .btn {
+            background: #0056b3;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .contact-btn {
+            display: block;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Profil Saya</h1>
+
+        <!-- Foto Profil -->
+        <img id="profile-pic" src="https://via.placeholder.com/120">
+        <br><br>
+
+        <label for="uploadFoto" class="btn">Ganti Foto Profil</label>
+        <input type="file" id="uploadFoto" accept="image/*">
+    </header>
+
+    <div class="container">
+
+        <!-- DESKRIPSI DIRI -->
+        <div class="section">
+            <h2>Deskripsi Diri</h2>
+            <textarea id="deskripsi">Tulis deskripsi diri Anda di sini...</textarea>
+        </div>
+
+        <!-- KUMPULAN KARYA -->
+        <div class="section">
+            <h2>Kumpulan Karya</h2>
+
+            <div id="gallery" class="gallery"></div>
+
+            <br>
+            <label for="addImage" class="btn">Tambah Gambar Karya</label>
+            <input type="file" id="addImage" accept="image/*">
+
+            <br>
+            <button class="btn" onclick="addLink()">Tambah Link Karya</button>
+        </div>
+
+        <!-- KONTAK -->
+        <div class="section">
+            <h2>Hubungi Saya</h2>
+
+            <a class="contact-btn" href="https://instagram.com/sonn.gntng" target="_blank">
+                Instagram: @sonn.gntng
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        // Ganti foto profil
+        let uploadFoto = document.getElementById("uploadFoto");
+        let profilePic = document.getElementById("profile-pic");
+
+        uploadFoto.addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+                profilePic.src = URL.createObjectURL(file);
+            }
+        });
+
+        // Tambah gambar karya
+        let addImage = document.getElementById("addImage");
+        let gallery = document.getElementById("gallery");
+
+        addImage.addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+                let img = document.createElement("img");
+                img.src = URL.createObjectURL(file);
+                gallery.appendChild(img);
+            }
+        });
+
+        // Tambah link karya
+        function addLink() {
+            const url = prompt("Masukkan link karya:");
+            if (url) {
+                let link = document.createElement("a");
+                link.href = url;
+                link.target = "_blank";
+                link.innerText = "Karya (Link)";
+                link.style.display = "block";
+                link.style.marginTop = "10px";
+                gallery.appendChild(link);
+            }
+        }
+    </script>
+
+</body>
+</html>
